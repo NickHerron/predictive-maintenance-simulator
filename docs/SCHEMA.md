@@ -44,5 +44,9 @@ active fault on that asset.
 
 Single row holding the seed, history start, and current minute index.
 
-Later milestones add baseline statistics, alerts, work orders, and maintenance
-history. Those tables are documented in the README once they exist.
+## channel_baselines
+
+Frozen healthy statistics per asset and channel: mean, std, median, MAD scale,
+sample count, and the load-adjustment coefficients used by the detectors.
+
+Later milestones add alerts, work orders, and maintenance history.

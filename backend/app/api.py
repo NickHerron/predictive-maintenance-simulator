@@ -7,6 +7,7 @@ from .config import get_settings
 from .db import get_db
 from .models import FaultRecord
 from .schemas import AdvanceIn, AssetOut, FaultInjectIn, ReadingOut, TrendOut
+from .analysis.condition import assess_condition
 from .services import store
 from .simulator.faults import FaultMode
 from .timeutil import ensure_utc, utcnow
@@ -68,6 +69,35 @@ def asset_readings(
     asset = _asset_or_404(db, tag)
     rows = store.query_readings(db, asset, start, end, limit)
     return rows
+
+
+@router.get("/assets/{tag}/condition")
+def asset_condition(tag: str, db: Session = Depends(get_db)):
+    asset = _asset_or_404(db, tag)
+    rows = store.query_readings(db, asset, None, None, 90)
+    if len(rows) < 30:
+        raise HTTPException(status_code=409, detail=f"Not enough readings to score {tag}")
+    baseline = store.load_baseline(db, asset)
+    assessment = assess_condition(
+        rows,
+        baseline,
+        asset.hours_since_service,
+        asset.service_interval_hours,
+    )
+    latest = rows[-1]
+    return {
+        "tag": tag,
+        "simulated": True,
+        "as_of": latest.ts,
+        "operating_context": {
+            "runtime_hours": asset.runtime_hours,
+            "hours_since_service": asset.hours_since_service,
+            "service_interval_hours": asset.service_interval_hours,
+            "load_pct": latest.load_pct,
+            "last_service_at": asset.last_service_at,
+        },
+        **assessment,
+    }
 
 
 @router.get("/assets/{tag}/trends", response_model=TrendOut)

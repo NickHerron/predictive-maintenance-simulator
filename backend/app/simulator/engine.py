@@ -164,13 +164,13 @@ class SensorSimulator:
         mode = fault.mode
 
         if mode == FaultMode.THERMAL_DRIFT:
-            values["temperature_c"] += sev * (0.045 * elapsed + 1.2)
+            values["temperature_c"] += sev * (0.028 * elapsed + 0.8)
         elif mode == FaultMode.VIBRATION_SPIKE:
             # Repeating short spikes so a windowed detector can see them.
             if elapsed % 17 in {0, 1, 2}:
                 values["vibration_mm_s"] += sev * (2.4 + 0.3 * float(rng.random()))
         elif mode == FaultMode.PRESSURE_DROP:
-            values["pressure_bar"] -= sev * (0.012 * elapsed + 0.35)
+            values["pressure_bar"] -= sev * (0.008 * elapsed + 0.28)
         elif mode == FaultMode.VARIANCE_INCREASE:
             values["vibration_mm_s"] += float(
                 rng.normal(0.0, spec.vibration_noise * (2.8 * sev))
@@ -179,8 +179,8 @@ class SensorSimulator:
                 rng.normal(0.0, spec.temperature_noise * (1.4 * sev))
             )
         elif mode == FaultMode.BEARING_WEAR:
-            values["vibration_mm_s"] += sev * (0.018 * elapsed + 0.55)
-            values["temperature_c"] += sev * (0.020 * elapsed + 0.70)
+            values["vibration_mm_s"] += sev * (0.010 * elapsed + 0.28)
+            values["temperature_c"] += sev * (0.009 * elapsed + 0.35)
         elif mode == FaultMode.STUCK_SENSOR:
             key = (tag, fault.stuck_channel)
             if key not in self._stuck_hold:

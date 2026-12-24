@@ -74,3 +74,21 @@ class SimState(Base):
     seed: Mapped[int] = mapped_column(Integer)
     start_ts: Mapped[datetime] = mapped_column(DateTime(timezone=True))
     current_minute: Mapped[int] = mapped_column(Integer)
+
+
+class ChannelBaseline(Base):
+    __tablename__ = "channel_baselines"
+    __table_args__ = (
+        UniqueConstraint("asset_id", "channel", name="uq_baseline_asset_channel"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    asset_id: Mapped[int] = mapped_column(ForeignKey("assets.id"), index=True)
+    channel: Mapped[str] = mapped_column(String(32))
+    mean: Mapped[float] = mapped_column(Float)
+    std: Mapped[float] = mapped_column(Float)
+    median: Mapped[float] = mapped_column(Float)
+    mad_scale: Mapped[float] = mapped_column(Float)
+    sample_count: Mapped[int] = mapped_column(Integer)
+    load_beta: Mapped[float] = mapped_column(Float, default=0.0)
+    load_median: Mapped[float] = mapped_column(Float, default=0.0)

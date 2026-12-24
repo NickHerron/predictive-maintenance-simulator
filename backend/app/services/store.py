@@ -8,11 +8,12 @@ import numpy as np
 from sqlalchemy import Select, delete, select
 from sqlalchemy.orm import Session
 
-from ..models import Asset, FaultRecord, SensorReading, SimState
+from ..models import Asset, ChannelBaseline, FaultRecord, SensorReading, SimState
 from ..simulator.assets import ASSET_CATALOG
 from ..simulator.engine import SensorSimulator, SimulatedReading
 from ..simulator.faults import FaultInjection, FaultMode
 from ..timeutil import ensure_utc
+from ..analysis.features import SENSOR_CHANNELS, baseline_from_series, fit_load_baseline
 
 
 CHANNEL_UNITS = {
@@ -131,8 +132,57 @@ def trend_summary(rows: list[SensorReading], window_minutes: int) -> dict:
     }
 
 
+BASELINE_MINUTES = 180
+
+
+def store_baselines(db: Session, asset: Asset, rows: list[SensorReading]) -> None:
+    sample = rows[:BASELINE_MINUTES]
+    if len(sample) < 30:
+        raise ValueError("need at least 30 healthy samples to freeze a baseline")
+    load_values = [row.load_pct for row in sample]
+    for channel in (*SENSOR_CHANNELS, "load_pct"):
+        series = [getattr(row, channel) for row in sample]
+        stats = (
+            baseline_from_series(series)
+            if channel == "load_pct"
+            else fit_load_baseline(series, load_values)
+        )
+        db.add(
+            ChannelBaseline(
+                asset_id=asset.id,
+                channel=channel,
+                mean=stats["mean"],
+                std=stats["std"],
+                median=stats["median"],
+                mad_scale=stats["mad_scale"],
+                sample_count=stats["count"],
+                load_beta=stats.get("load_beta", 0.0),
+                load_median=stats.get("load_median", 0.0),
+            )
+        )
+
+
+def load_baseline(db: Session, asset: Asset) -> dict[str, dict[str, float]]:
+    rows = list(
+        db.scalars(select(ChannelBaseline).where(ChannelBaseline.asset_id == asset.id))
+    )
+    if not rows:
+        raise RuntimeError(f"No baseline stored for {asset.tag}")
+    return {
+        row.channel: {
+            "mean": row.mean,
+            "std": row.std,
+            "median": row.median,
+            "mad_scale": row.mad_scale,
+            "load_beta": row.load_beta,
+            "load_median": row.load_median,
+        }
+        for row in rows
+    }
+
+
 def reset_database(db: Session, seed: int, history_hours: int) -> SimState:
-    for table in (SensorReading, FaultRecord, Asset, SimState):
+    for table in (ChannelBaseline, SensorReading, FaultRecord, Asset, SimState):
         db.execute(delete(table))
     db.flush()
 
@@ -169,6 +219,9 @@ def reset_database(db: Session, seed: int, history_hours: int) -> SimState:
         asset.hours_since_service = (
             spec.runtime_hours % spec.service_interval_hours
         ) + history_hours
+        db.flush()
+        stored = query_readings(db, asset, None, None, minutes)
+        store_baselines(db, asset, stored)
 
     state = SimState(
         id=1,
