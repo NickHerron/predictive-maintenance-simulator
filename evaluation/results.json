@@ -32,49 +32,49 @@
         "cases": 9,
         "detected": 9,
         "recall": 1.0,
-        "median_delay_minutes": 1,
+        "median_delay_minutes": 1.0,
         "health_drop_cases": 9
       },
       "vibration_spike": {
         "cases": 9,
         "detected": 9,
         "recall": 1.0,
-        "median_delay_minutes": 0,
+        "median_delay_minutes": 0.0,
         "health_drop_cases": 9
       },
       "pressure_drop": {
         "cases": 9,
         "detected": 9,
         "recall": 1.0,
-        "median_delay_minutes": 0,
+        "median_delay_minutes": 0.0,
         "health_drop_cases": 9
       },
       "variance_increase": {
         "cases": 9,
         "detected": 9,
         "recall": 1.0,
-        "median_delay_minutes": 8,
+        "median_delay_minutes": 6.0,
         "health_drop_cases": 9
       },
       "bearing_wear": {
         "cases": 9,
         "detected": 9,
         "recall": 1.0,
-        "median_delay_minutes": 2,
+        "median_delay_minutes": 2.0,
         "health_drop_cases": 9
       },
       "stuck_sensor": {
         "cases": 9,
         "detected": 9,
         "recall": 1.0,
-        "median_delay_minutes": 28,
+        "median_delay_minutes": 28.0,
         "health_drop_cases": 9
       },
       "overload": {
         "cases": 9,
         "detected": 9,
         "recall": 1.0,
-        "median_delay_minutes": 0,
+        "median_delay_minutes": 0.0,
         "health_drop_cases": 9
       }
     },
@@ -169,7 +169,7 @@
       "scored_windows": 181,
       "inspect_or_stop_windows": 1,
       "watch_windows": 2,
-      "final_health": 97.85,
+      "final_health": 97.86,
       "final_severity": null
     }
   ],
@@ -186,7 +186,7 @@
         "multivariate_thermal_unexplained"
       ],
       "healthy_health": 98.4,
-      "fault_health": 25.93,
+      "fault_health": 25.77,
       "health_dropped": true
     },
     {
@@ -203,7 +203,7 @@
         "rolling_variance_vibration"
       ],
       "healthy_health": 98.4,
-      "fault_health": 4.9,
+      "fault_health": 4.81,
       "health_dropped": true
     },
     {
@@ -233,7 +233,7 @@
         "robust_z_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 70.01,
+      "fault_health": 69.99,
       "health_dropped": true
     },
     {
@@ -249,7 +249,7 @@
         "ewma_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 6.13,
+      "fault_health": 6.02,
       "health_dropped": true
     },
     {
@@ -280,7 +280,7 @@
         "ewma_temperature_c"
       ],
       "healthy_health": 98.4,
-      "fault_health": 2.4,
+      "fault_health": 2.36,
       "health_dropped": true
     },
     {
@@ -313,7 +313,7 @@
         "rolling_variance_vibration"
       ],
       "healthy_health": 98.4,
-      "fault_health": 26.92,
+      "fault_health": 26.91,
       "health_dropped": true
     },
     {
@@ -328,7 +328,7 @@
         "robust_z_pressure_bar"
       ],
       "healthy_health": 98.4,
-      "fault_health": 44.47,
+      "fault_health": 44.48,
       "health_dropped": true
     },
     {
@@ -343,7 +343,7 @@
         "robust_z_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 74.14,
+      "fault_health": 74.13,
       "health_dropped": true
     },
     {
@@ -406,7 +406,7 @@
         "multivariate_thermal_unexplained"
       ],
       "healthy_health": 98.4,
-      "fault_health": 29.94,
+      "fault_health": 29.95,
       "health_dropped": true
     },
     {
@@ -423,7 +423,7 @@
         "rolling_variance_vibration"
       ],
       "healthy_health": 98.4,
-      "fault_health": 7.37,
+      "fault_health": 6.89,
       "health_dropped": true
     },
     {
@@ -438,7 +438,7 @@
         "robust_z_pressure_bar"
       ],
       "healthy_health": 98.4,
-      "fault_health": 21.39,
+      "fault_health": 21.1,
       "health_dropped": true
     },
     {
@@ -446,15 +446,14 @@
       "tag": "G-507",
       "mode": "variance_increase",
       "detected": true,
-      "family_minute": 199,
-      "any_inspect_minute": 189,
-      "delay_minutes": 19,
+      "family_minute": 182,
+      "any_inspect_minute": 182,
+      "delay_minutes": 2,
       "matched_rules": [
-        "robust_z_vibration_mm_s",
-        "ewma_vibration_mm_s"
+        "robust_z_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 82.94,
+      "fault_health": 82.89,
       "health_dropped": true
     },
     {
@@ -469,7 +468,7 @@
         "multivariate_bearing_wear"
       ],
       "healthy_health": 98.4,
-      "fault_health": 11.7,
+      "fault_health": 11.43,
       "health_dropped": true
     },
     {
@@ -500,7 +499,7 @@
         "ewma_temperature_c"
       ],
       "healthy_health": 98.4,
-      "fault_health": 22.28,
+      "fault_health": 22.17,
       "health_dropped": true
     },
     {
@@ -516,7 +515,7 @@
         "multivariate_thermal_unexplained"
       ],
       "healthy_health": 98.4,
-      "fault_health": 26.36,
+      "fault_health": 26.35,
       "health_dropped": true
     },
     {
@@ -533,7 +532,7 @@
         "rolling_variance_vibration"
       ],
       "healthy_health": 98.4,
-      "fault_health": 4.02,
+      "fault_health": 4.01,
       "health_dropped": true
     },
     {
@@ -548,7 +547,7 @@
         "robust_z_pressure_bar"
       ],
       "healthy_health": 98.4,
-      "fault_health": 35.27,
+      "fault_health": 35.26,
       "health_dropped": true
     },
     {
@@ -579,7 +578,7 @@
         "ewma_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 7.21,
+      "fault_health": 7.2,
       "health_dropped": true
     },
     {
@@ -611,7 +610,7 @@
         "robust_z_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 3.95,
+      "fault_health": 4.12,
       "health_dropped": true
     },
     {
@@ -643,7 +642,7 @@
         "rolling_variance_vibration"
       ],
       "healthy_health": 98.4,
-      "fault_health": 27.34,
+      "fault_health": 27.43,
       "health_dropped": true
     },
     {
@@ -689,7 +688,7 @@
         "ewma_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 24.11,
+      "fault_health": 24.16,
       "health_dropped": true
     },
     {
@@ -721,7 +720,7 @@
         "robust_z_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 21.81,
+      "fault_health": 21.9,
       "health_dropped": true
     },
     {
@@ -753,7 +752,7 @@
         "rolling_variance_vibration"
       ],
       "healthy_health": 98.4,
-      "fault_health": 17.92,
+      "fault_health": 17.84,
       "health_dropped": true
     },
     {
@@ -768,7 +767,7 @@
         "robust_z_pressure_bar"
       ],
       "healthy_health": 98.4,
-      "fault_health": 22.85,
+      "fault_health": 22.77,
       "health_dropped": true
     },
     {
@@ -798,7 +797,7 @@
         "ewma_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 18.97,
+      "fault_health": 18.92,
       "health_dropped": true
     },
     {
@@ -830,7 +829,7 @@
         "robust_z_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 21.89,
+      "fault_health": 21.71,
       "health_dropped": true
     },
     {
@@ -940,7 +939,7 @@
         "robust_z_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 28.79,
+      "fault_health": 28.87,
       "health_dropped": true
     },
     {
@@ -955,7 +954,7 @@
         "multivariate_thermal_unexplained"
       ],
       "healthy_health": 98.4,
-      "fault_health": 56.28,
+      "fault_health": 56.34,
       "health_dropped": true
     },
     {
@@ -972,7 +971,7 @@
         "rolling_variance_vibration"
       ],
       "healthy_health": 98.4,
-      "fault_health": 31.71,
+      "fault_health": 31.67,
       "health_dropped": true
     },
     {
@@ -987,7 +986,7 @@
         "robust_z_pressure_bar"
       ],
       "healthy_health": 98.4,
-      "fault_health": 44.42,
+      "fault_health": 44.43,
       "health_dropped": true
     },
     {
@@ -1018,7 +1017,7 @@
         "multivariate_bearing_wear"
       ],
       "healthy_health": 98.4,
-      "fault_health": 25.05,
+      "fault_health": 25.06,
       "health_dropped": true
     },
     {
@@ -1049,7 +1048,7 @@
         "ewma_temperature_c"
       ],
       "healthy_health": 98.4,
-      "fault_health": 44.59,
+      "fault_health": 44.73,
       "health_dropped": true
     },
     {
@@ -1065,7 +1064,7 @@
         "multivariate_thermal_unexplained"
       ],
       "healthy_health": 98.4,
-      "fault_health": 23.15,
+      "fault_health": 23.19,
       "health_dropped": true
     },
     {
@@ -1082,7 +1081,7 @@
         "rolling_variance_vibration"
       ],
       "healthy_health": 98.4,
-      "fault_health": 18.03,
+      "fault_health": 18.06,
       "health_dropped": true
     },
     {
@@ -1098,7 +1097,7 @@
         "ewma_pressure_bar"
       ],
       "healthy_health": 98.4,
-      "fault_health": 14.49,
+      "fault_health": 14.54,
       "health_dropped": true
     },
     {
@@ -1113,7 +1112,7 @@
         "robust_z_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 53.75,
+      "fault_health": 53.77,
       "health_dropped": true
     },
     {
@@ -1128,7 +1127,7 @@
         "multivariate_bearing_wear"
       ],
       "healthy_health": 98.4,
-      "fault_health": 15.07,
+      "fault_health": 15.1,
       "health_dropped": true
     },
     {
@@ -1160,7 +1159,7 @@
         "robust_z_vibration_mm_s"
       ],
       "healthy_health": 98.4,
-      "fault_health": 15.21,
+      "fault_health": 15.23,
       "health_dropped": true
     }
   ]

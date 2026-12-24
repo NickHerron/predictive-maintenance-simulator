@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 
-import numpy as np
+import pandas as pd
 from sqlalchemy import Select, delete, select
 from sqlalchemy.orm import Session
 
@@ -111,16 +111,19 @@ def trend_summary(rows: list[SensorReading], window_minutes: int) -> dict:
     if not rows:
         raise ValueError("no readings in range")
     window = rows[-window_minutes:] if window_minutes < len(rows) else rows
+    frame = pd.DataFrame(
+        [{name: getattr(row, name) for name in CHANNEL_UNITS} for row in window]
+    )
     channels = {}
     for name, unit in CHANNEL_UNITS.items():
-        values = np.array([getattr(row, name) for row in window], dtype=float)
+        series = frame[name]
         channels[name] = {
             "unit": unit,
-            "latest": float(values[-1]),
-            "rolling_mean": float(values.mean()),
-            "rolling_std": float(values.std(ddof=1)) if len(values) > 1 else 0.0,
-            "minimum": float(values.min()),
-            "maximum": float(values.max()),
+            "latest": float(series.iloc[-1]),
+            "rolling_mean": float(series.mean()),
+            "rolling_std": float(series.std(ddof=1)) if len(series) > 1 else 0.0,
+            "minimum": float(series.min()),
+            "maximum": float(series.max()),
         }
     return {
         "window_minutes": window_minutes,

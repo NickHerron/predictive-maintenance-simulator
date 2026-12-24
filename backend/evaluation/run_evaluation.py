@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pandas as pd
+
 from app.analysis.condition import assess_condition
 from app.analysis.detectors import WINDOW, score_window
 from app.analysis.features import baseline_from_series, fit_load_baseline
@@ -136,17 +138,18 @@ def run() -> dict:
                     }
                 )
 
+    fault_frame = pd.DataFrame(fault_rows)
     by_mode: dict[str, dict[str, float]] = {}
     for case in FAULT_CASES:
-        rows = [row for row in fault_rows if row["mode"] == case.mode.value]
-        detected = sum(1 for row in rows if row["detected"])
-        delays = [row["delay_minutes"] for row in rows if row["delay_minutes"] is not None]
+        rows = fault_frame[fault_frame["mode"] == case.mode.value]
+        detected = int(rows["detected"].sum())
+        delays = rows["delay_minutes"].dropna()
         by_mode[case.mode.value] = {
-            "cases": len(rows),
+            "cases": int(len(rows)),
             "detected": detected,
             "recall": detected / len(rows),
-            "median_delay_minutes": sorted(delays)[len(delays) // 2] if delays else None,
-            "health_drop_cases": sum(1 for row in rows if row["health_dropped"]),
+            "median_delay_minutes": float(delays.median()) if len(delays) else None,
+            "health_drop_cases": int(rows["health_dropped"].sum()),
         }
 
     inspect_windows = sum(row["inspect_or_stop_windows"] for row in healthy)

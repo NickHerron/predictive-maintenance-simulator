@@ -20,6 +20,8 @@ an operator view over the HTTP API.
 
 - `simulator` owns generation and fault overlays.
 - `analysis` owns features, rules, health, and the demo probability index.
+  Pandas holds aligned windows and trend frames. SciPy fits the load coupling
+  and the robust MAD scale.
 - `services` owns persistence and workflow rules.
 - `api` validates inputs and returns errors without writing partial workflow
   state when a command is rejected.

@@ -30,13 +30,13 @@ It is not a claim of field accuracy.
 
 | Mode | Cases | Detected | Recall | Median delay (min) | Health dropped |
 | --- | --- | --- | --- | --- | --- |
-| thermal_drift | 9 | 9 | 1.00 | 1 | 9 |
-| vibration_spike | 9 | 9 | 1.00 | 0 | 9 |
-| pressure_drop | 9 | 9 | 1.00 | 0 | 9 |
-| variance_increase | 9 | 9 | 1.00 | 8 | 9 |
-| bearing_wear | 9 | 9 | 1.00 | 2 | 9 |
-| stuck_sensor | 9 | 9 | 1.00 | 28 | 9 |
-| overload | 9 | 9 | 1.00 | 0 | 9 |
+| thermal_drift | 9 | 9 | 1.00 | 1.0 | 9 |
+| vibration_spike | 9 | 9 | 1.00 | 0.0 | 9 |
+| pressure_drop | 9 | 9 | 1.00 | 0.0 | 9 |
+| variance_increase | 9 | 9 | 1.00 | 6.0 | 9 |
+| bearing_wear | 9 | 9 | 1.00 | 2.0 | 9 |
+| stuck_sensor | 9 | 9 | 1.00 | 28.0 | 9 |
+| overload | 9 | 9 | 1.00 | 0.0 | 9 |
 
 ## Limits
 
