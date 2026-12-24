@@ -189,6 +189,7 @@ export default function App() {
             {assets.length === 0 ? (
               <p className="empty">No assets loaded. Reset the seed to rebuild the register.</p>
             ) : (
+              <div className="table-wrap">
               <table>
                 <thead>
                   <tr>
@@ -228,6 +229,7 @@ export default function App() {
                   ))}
                 </tbody>
               </table>
+              </div>
             )}
           </section>
         )}
@@ -330,6 +332,10 @@ export default function App() {
                 <p className="muted">
                   Active fault: {selectedAsset.active_fault ?? "none"} · as of{" "}
                   {plantTime(condition.as_of)}
+                </p>
+                <p className="muted">
+                  Health uses the latest 30 simulated minutes. After a repair,
+                  advance the clock so healthy readings replace the fault window.
                 </p>
               </div>
             </div>
@@ -454,6 +460,7 @@ export default function App() {
               {history.length === 0 ? (
                 <p className="empty">No completed work yet.</p>
               ) : (
+                <div className="table-wrap">
                 <table>
                   <thead>
                     <tr>
@@ -476,6 +483,7 @@ export default function App() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
             </div>
           </section>

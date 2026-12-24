@@ -25,9 +25,9 @@ export function SensorTraces({ readings }: { readings: Reading[] }) {
       backgroundColor: "transparent",
       animation: false,
       grid: [
-        { left: 56, right: 18, top: 28, height: 78 },
-        { left: 56, right: 18, top: 138, height: 78 },
-        { left: 56, right: 18, top: 248, height: 78 },
+        { left: 56, right: 18, top: 32, height: 92 },
+        { left: 56, right: 18, top: 162, height: 92 },
+        { left: 56, right: 18, top: 292, height: 92 },
       ],
       axisPointer: { link: [{ xAxisIndex: [0, 1, 2] }] },
       tooltip: { trigger: "axis" },
@@ -41,6 +41,7 @@ export function SensorTraces({ readings }: { readings: Reading[] }) {
       yAxis: CHANNELS.map((channel, index) => ({
         type: "value",
         gridIndex: index,
+        scale: true,
         name: channel.label,
         nameTextStyle: { color: "#c9c2b2", fontSize: 11 },
         axisLabel: { color: "#9aa39a" },
