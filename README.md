@@ -1,1 +1,3 @@
-# predictive-maintenance-simulator
+# New repo
+
+This repo was created by a Cursor cloud agent.
