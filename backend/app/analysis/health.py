@@ -40,7 +40,7 @@ def health_score(
         # keep moving the score after the first threshold crossing.
         deviations.append(max(0.0, abs(feat["robust_z"]) - 2.0))
         peak_z = max(peak_z, abs(feat["robust_z"]), abs(feat["ewma_z"]))
-        if abs(feat["ewma_z"]) >= 3.2:
+        if abs(feat["ewma_z"]) >= 4.4:
             ewma_count += 1
 
     p_signal = min(62.0, 4.2 * (sum(deviations) / len(deviations)))

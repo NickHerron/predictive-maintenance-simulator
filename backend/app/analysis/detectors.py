@@ -23,7 +23,7 @@ from .features import (
 )
 
 EWMA_LAMBDA = 0.2
-EWMA_L = 3.2
+EWMA_L = 4.4
 WINDOW = 30
 ROBUST_WATCH = 3.4
 ROBUST_INSPECT = 5.0
@@ -135,9 +135,12 @@ def score_window(
                 )
             )
 
-        if abs(feat["ewma_z"]) >= EWMA_L:
-            ewma_sev = "inspect" if abs(feat["ewma_z"]) >= EWMA_L + 1.3 else "watch"
-            if abs(feat["ewma_z"]) >= EWMA_L + 2.6:
+        # EWMA trips only when the latest residual is also away from the
+        # healthy median. That keeps a slow leftover drift from opening alerts
+        # on an otherwise quiet machine.
+        if abs(feat["ewma_z"]) >= EWMA_L and abs(feat["robust_z"]) >= 2.2:
+            ewma_sev = "inspect" if abs(feat["ewma_z"]) >= EWMA_L + 1.6 else "watch"
+            if abs(feat["ewma_z"]) >= EWMA_L + 3.0:
                 ewma_sev = "stop"
             hits.append(
                 DetectorHit(

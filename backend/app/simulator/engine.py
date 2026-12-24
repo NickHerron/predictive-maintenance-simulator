@@ -130,7 +130,7 @@ class SensorSimulator:
         temperature = (
             spec.temperature_c
             + 6.0 * load_delta
-            + 0.8 * diurnal
+            + 0.15 * diurnal
             + float(rng.normal(0.0, spec.temperature_noise))
         )
         vibration = (

@@ -75,6 +75,22 @@ class AdvanceIn(BaseModel):
     minutes: int = Field(default=15, ge=1, le=24 * 60)
 
 
+class WorkOrderIn(BaseModel):
+    tag: str
+    title: str = Field(min_length=3, max_length=160)
+    work_type: Literal["inspection", "lubrication", "repair", "overhaul"]
+    priority: Literal["watch", "inspect", "stop"] = "inspect"
+    scheduled_for: datetime | None = None
+    notes: str = Field(default="", max_length=500)
+    alert_id: int | None = None
+
+
+class CompleteWorkIn(BaseModel):
+    findings: str = Field(default="Completed scheduled work.", max_length=500)
+    clear_alerts: bool = True
+    clear_fault: bool = True
+
+
 class TimeRangeQuery(BaseModel):
     start: datetime | None = None
     end: datetime | None = None

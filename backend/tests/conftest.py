@@ -18,7 +18,16 @@ def client():
     from app.config import get_settings
     from app.db import SessionLocal, init_db
     from app.main import app
-    from app.models import Asset, ChannelBaseline, FaultRecord, SensorReading, SimState
+    from app.models import (
+        Alert,
+        Asset,
+        ChannelBaseline,
+        FaultRecord,
+        MaintenanceRecord,
+        SensorReading,
+        SimState,
+        WorkOrder,
+    )
     from app.services.store import reset_database
     from sqlalchemy import delete
 
@@ -26,7 +35,16 @@ def client():
     init_db()
     db = SessionLocal()
     try:
-        for table in (ChannelBaseline, SensorReading, FaultRecord, Asset, SimState):
+        for table in (
+            MaintenanceRecord,
+            WorkOrder,
+            Alert,
+            ChannelBaseline,
+            SensorReading,
+            FaultRecord,
+            Asset,
+            SimState,
+        ):
             db.execute(delete(table))
         db.commit()
         settings = get_settings()

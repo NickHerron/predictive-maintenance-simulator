@@ -182,7 +182,18 @@ def load_baseline(db: Session, asset: Asset) -> dict[str, dict[str, float]]:
 
 
 def reset_database(db: Session, seed: int, history_hours: int) -> SimState:
-    for table in (ChannelBaseline, SensorReading, FaultRecord, Asset, SimState):
+    from ..models import Alert, MaintenanceRecord, WorkOrder
+
+    for table in (
+        MaintenanceRecord,
+        WorkOrder,
+        Alert,
+        ChannelBaseline,
+        SensorReading,
+        FaultRecord,
+        Asset,
+        SimState,
+    ):
         db.execute(delete(table))
     db.flush()
 
@@ -232,6 +243,9 @@ def reset_database(db: Session, seed: int, history_hours: int) -> SimState:
     db.add(state)
     db.commit()
     db.refresh(state)
+    from .alerts import evaluate_plant
+
+    evaluate_plant(db)
     return state
 
 
@@ -251,4 +265,7 @@ def advance_simulation(db: Session, minutes: int) -> SimState:
     state.current_minute = start_minute + minutes - 1
     db.commit()
     db.refresh(state)
+    from .alerts import evaluate_plant
+
+    evaluate_plant(db)
     return state

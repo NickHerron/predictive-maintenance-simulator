@@ -5,10 +5,20 @@ from sqlalchemy.orm import Session
 
 from .config import get_settings
 from .db import get_db
-from .models import FaultRecord
-from .schemas import AdvanceIn, AssetOut, FaultInjectIn, ReadingOut, TrendOut
+from .models import FaultRecord, WorkOrder
+from .schemas import (
+    AdvanceIn,
+    AssetOut,
+    CompleteWorkIn,
+    FaultInjectIn,
+    ReadingOut,
+    TrendOut,
+    WorkOrderIn,
+)
 from .analysis.condition import assess_condition
 from .services import store
+from .services import alerts as alert_service
+from .services import maintenance as maintenance_service
 from .simulator.faults import FaultMode
 from .timeutil import ensure_utc, utcnow
 
@@ -185,3 +195,186 @@ def sim_state(db: Session = Depends(get_db)):
         "current_minute": state.current_minute,
         "fault_modes": [mode.value for mode in FaultMode if mode != FaultMode.NONE],
     }
+
+
+def _alert_out(db: Session, alert) -> dict:
+    asset = db.get(store.Asset, alert.asset_id)
+    return {
+        "id": alert.id,
+        "tag": asset.tag if asset else None,
+        "asset_name": asset.name if asset else None,
+        "rule_id": alert.rule_id,
+        "signal": alert.signal,
+        "severity": alert.severity,
+        "status": alert.status,
+        "explanation": alert.explanation,
+        "value": alert.value,
+        "threshold": alert.threshold,
+        "opened_at": alert.opened_at,
+        "updated_at": alert.updated_at,
+        "acknowledged_at": alert.acknowledged_at,
+        "cleared_at": alert.cleared_at,
+        "quiet_windows": alert.quiet_windows,
+    }
+
+
+def _order_out(db: Session, order: WorkOrder) -> dict:
+    asset = db.get(store.Asset, order.asset_id)
+    return {
+        "id": order.id,
+        "tag": asset.tag if asset else None,
+        "asset_name": asset.name if asset else None,
+        "alert_id": order.alert_id,
+        "title": order.title,
+        "work_type": order.work_type,
+        "status": order.status,
+        "priority": order.priority,
+        "scheduled_for": order.scheduled_for,
+        "created_at": order.created_at,
+        "started_at": order.started_at,
+        "completed_at": order.completed_at,
+        "notes": order.notes,
+    }
+
+
+@router.get("/desk")
+def desk(db: Session = Depends(get_db)):
+    assets = []
+    for asset in store.list_assets(db):
+        condition = asset_condition(asset.tag, db)
+        open_alerts = [
+            alert
+            for alert in alert_service.list_alerts(db)
+            if alert.asset_id == asset.id and alert.status in {"open", "acknowledged"}
+        ]
+        assets.append(
+            {
+                **_asset_out(db, asset).model_dump(),
+                "health": condition["health"]["health"],
+                "severity": condition["severity"],
+                "failure_probability": condition["failure_probability"]["probability"],
+                "open_alerts": len(open_alerts),
+                "latest": {
+                    "temperature_c": condition["features"]["temperature_c"]["latest"],
+                    "vibration_mm_s": condition["features"]["vibration_mm_s"]["latest"],
+                    "pressure_bar": condition["features"]["pressure_bar"]["latest"],
+                    "load_pct": condition["features"]["load_pct"]["latest"],
+                },
+            }
+        )
+    return {
+        "simulated": True,
+        "assets": assets,
+        "open_alerts": len(
+            [alert for alert in alert_service.list_alerts(db) if alert.status == "open"]
+        ),
+        "scheduled_work": len(maintenance_service.list_work_orders(db, "scheduled")),
+    }
+
+
+@router.get("/alerts")
+def alerts(status: str | None = Query(default=None), db: Session = Depends(get_db)):
+    if status and status not in {"open", "acknowledged", "cleared"}:
+        raise HTTPException(status_code=400, detail="Unknown alert status")
+    return [_alert_out(db, alert) for alert in alert_service.list_alerts(db, status)]
+
+
+@router.post("/alerts/{alert_id}/acknowledge")
+def acknowledge(alert_id: int, db: Session = Depends(get_db)):
+    alert = alert_service.get_alert(db, alert_id)
+    if alert is None:
+        raise HTTPException(status_code=404, detail="Alert was not found")
+    try:
+        alert = alert_service.acknowledge_alert(db, alert)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    if alert.severity in {"inspect", "stop"}:
+        maintenance_service.suggest_from_alert(db, alert)
+    return _alert_out(db, alert)
+
+
+@router.get("/work-orders")
+def work_orders(status: str | None = Query(default=None), db: Session = Depends(get_db)):
+    return [_order_out(db, order) for order in maintenance_service.list_work_orders(db, status)]
+
+
+@router.post("/work-orders")
+def create_work_order(body: WorkOrderIn, db: Session = Depends(get_db)):
+    asset = _asset_or_404(db, body.tag)
+    try:
+        order = maintenance_service.schedule_work(
+            db,
+            asset,
+            body.title,
+            body.work_type,
+            body.priority,
+            body.scheduled_for,
+            body.notes,
+            body.alert_id,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return _order_out(db, order)
+
+
+@router.post("/work-orders/{order_id}/start")
+def start_order(order_id: int, db: Session = Depends(get_db)):
+    order = db.get(WorkOrder, order_id)
+    if order is None:
+        raise HTTPException(status_code=404, detail="Work order was not found")
+    try:
+        order = maintenance_service.start_work(db, order)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return _order_out(db, order)
+
+
+@router.post("/work-orders/{order_id}/complete")
+def complete_order(order_id: int, body: CompleteWorkIn, db: Session = Depends(get_db)):
+    order = db.get(WorkOrder, order_id)
+    if order is None:
+        raise HTTPException(status_code=404, detail="Work order was not found")
+    try:
+        record = maintenance_service.complete_work(
+            db,
+            order,
+            body.findings,
+            body.clear_alerts,
+            body.clear_fault,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    asset = db.get(store.Asset, record.asset_id)
+    return {
+        "id": record.id,
+        "tag": asset.tag if asset else None,
+        "work_order_id": record.work_order_id,
+        "completed_at": record.completed_at,
+        "work_type": record.work_type,
+        "findings": record.findings,
+        "hours_at_service": record.hours_at_service,
+        "cleared_fault": record.cleared_fault,
+    }
+
+
+@router.get("/maintenance/history")
+def maintenance_history(tag: str | None = Query(default=None), db: Session = Depends(get_db)):
+    if tag and store.get_asset(db, tag) is None:
+        raise HTTPException(status_code=404, detail=f"Asset {tag} was not found")
+    rows = []
+    for record in maintenance_service.list_history(db, tag):
+        asset = db.get(store.Asset, record.asset_id)
+        rows.append(
+            {
+                "id": record.id,
+                "tag": asset.tag if asset else None,
+                "work_order_id": record.work_order_id,
+                "completed_at": record.completed_at,
+                "work_type": record.work_type,
+                "findings": record.findings,
+                "hours_at_service": record.hours_at_service,
+                "cleared_fault": record.cleared_fault,
+            }
+        )
+    return rows
+

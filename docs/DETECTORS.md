@@ -23,7 +23,7 @@ Scoring uses the latest 30 one-minute readings.
 | Rule | Method | Watch | Inspect | Stop |
 | --- | --- | --- | --- | --- |
 | `robust_z_<channel>` | Robust z-score of the latest sample versus the healthy median and MAD | \|z\| ≥ 3.4 | \|z\| ≥ 5.0 | \|z\| ≥ 7.0 |
-| `ewma_<channel>` | EWMA with λ = 0.2 versus healthy mean, limit L = 3.2 EWMA-sigma | \|z\| ≥ 3.2 | \|z\| ≥ 4.5 | \|z\| ≥ 5.8 |
+| `ewma_<channel>` | EWMA with λ = 0.2 versus healthy mean, limit L = 4.4 EWMA-sigma, and only if \|robust z\| ≥ 2.2 | \|z\| ≥ 4.4 | \|z\| ≥ 6.0 | \|z\| ≥ 7.4 |
 | `rolling_variance_vibration` | Window std / baseline std | ≥ 2.4 | ≥ 3.2 | — |
 | `stuck_<channel>` | Window std ≤ 12% of baseline std while other channels still vary | — | yes | — |
 | `multivariate_bearing_wear` | Vibration robust z ≥ 3.0 and temperature robust z ≥ 2.2 | — | yes | stronger pair |
@@ -44,7 +44,7 @@ first defense against alert floods.
 ```
 H = clip(100 - P_signal - P_ewma - P_variance - P_rule - P_service - P_severity, 0, 100)
 P_signal = min(62, 4.2 * mean_i max(0, |robust_z_i| - 2))
-P_ewma = 8 * (channels with |EWMA z| >= 3.2) / 3
+P_ewma = 8 * (channels with |EWMA z| >= 4.4) / 3
 P_variance = 8 * min(1, max(0, vibration_std_ratio - 1.8) / 2)
 P_rule = 12 or 22 when a multivariate rule is persisted
 P_service = min(8, 8 * hours_since_service / service_interval_hours)
