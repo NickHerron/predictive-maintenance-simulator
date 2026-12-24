@@ -1,0 +1,1167 @@
+{
+  "summary": {
+    "calibration_seed": 42,
+    "evaluation_seeds": [
+      101,
+      202,
+      303
+    ],
+    "assets": [
+      "P-101",
+      "C-310",
+      "G-507"
+    ],
+    "detection_budget_minutes": 90,
+    "healthy_series": 9,
+    "fault_cases": 63,
+    "confusion": {
+      "true_positive_fault_cases": 63,
+      "false_negative_fault_cases": 0,
+      "false_positive_healthy_series": 3,
+      "true_negative_healthy_series": 6
+    },
+    "healthy_window_rates": {
+      "scored_windows": 1629,
+      "inspect_or_stop_windows": 3,
+      "watch_windows": 4,
+      "inspect_or_stop_rate": 0.001841620626151013,
+      "watch_rate": 0.0024554941682013503
+    },
+    "by_mode": {
+      "thermal_drift": {
+        "cases": 9,
+        "detected": 9,
+        "recall": 1.0,
+        "median_delay_minutes": 1,
+        "health_drop_cases": 9
+      },
+      "vibration_spike": {
+        "cases": 9,
+        "detected": 9,
+        "recall": 1.0,
+        "median_delay_minutes": 0,
+        "health_drop_cases": 9
+      },
+      "pressure_drop": {
+        "cases": 9,
+        "detected": 9,
+        "recall": 1.0,
+        "median_delay_minutes": 0,
+        "health_drop_cases": 9
+      },
+      "variance_increase": {
+        "cases": 9,
+        "detected": 9,
+        "recall": 1.0,
+        "median_delay_minutes": 8,
+        "health_drop_cases": 9
+      },
+      "bearing_wear": {
+        "cases": 9,
+        "detected": 9,
+        "recall": 1.0,
+        "median_delay_minutes": 2,
+        "health_drop_cases": 9
+      },
+      "stuck_sensor": {
+        "cases": 9,
+        "detected": 9,
+        "recall": 1.0,
+        "median_delay_minutes": 28,
+        "health_drop_cases": 9
+      },
+      "overload": {
+        "cases": 9,
+        "detected": 9,
+        "recall": 1.0,
+        "median_delay_minutes": 0,
+        "health_drop_cases": 9
+      }
+    },
+    "false_alarm_bound": {
+      "inspect_or_stop_window_rate_max": 0.02,
+      "passed": true
+    },
+    "notes": [
+      "Labels are injected simulator faults, not field failures.",
+      "Evaluation seeds are disjoint from calibration seed 42.",
+      "A fault case counts as detected only if an expected inspect or stop rule fires within the delay budget.",
+      "These figures describe the simulator, not a real plant.",
+      "Held-out seeds change the noise draw. They do not change the injected fault mechanism, so recall here is not evidence of field accuracy."
+    ]
+  },
+  "healthy": [
+    {
+      "tag": "P-101",
+      "seed": 101,
+      "scored_windows": 181,
+      "inspect_or_stop_windows": 0,
+      "watch_windows": 1,
+      "final_health": 98.4,
+      "final_severity": null
+    },
+    {
+      "tag": "C-310",
+      "seed": 101,
+      "scored_windows": 181,
+      "inspect_or_stop_windows": 0,
+      "watch_windows": 0,
+      "final_health": 98.4,
+      "final_severity": null
+    },
+    {
+      "tag": "G-507",
+      "seed": 101,
+      "scored_windows": 181,
+      "inspect_or_stop_windows": 1,
+      "watch_windows": 1,
+      "final_health": 98.4,
+      "final_severity": null
+    },
+    {
+      "tag": "P-101",
+      "seed": 202,
+      "scored_windows": 181,
+      "inspect_or_stop_windows": 0,
+      "watch_windows": 0,
+      "final_health": 98.4,
+      "final_severity": null
+    },
+    {
+      "tag": "C-310",
+      "seed": 202,
+      "scored_windows": 181,
+      "inspect_or_stop_windows": 0,
+      "watch_windows": 0,
+      "final_health": 98.4,
+      "final_severity": null
+    },
+    {
+      "tag": "G-507",
+      "seed": 202,
+      "scored_windows": 181,
+      "inspect_or_stop_windows": 1,
+      "watch_windows": 0,
+      "final_health": 98.4,
+      "final_severity": null
+    },
+    {
+      "tag": "P-101",
+      "seed": 303,
+      "scored_windows": 181,
+      "inspect_or_stop_windows": 0,
+      "watch_windows": 0,
+      "final_health": 98.4,
+      "final_severity": null
+    },
+    {
+      "tag": "C-310",
+      "seed": 303,
+      "scored_windows": 181,
+      "inspect_or_stop_windows": 0,
+      "watch_windows": 0,
+      "final_health": 97.94,
+      "final_severity": null
+    },
+    {
+      "tag": "G-507",
+      "seed": 303,
+      "scored_windows": 181,
+      "inspect_or_stop_windows": 1,
+      "watch_windows": 2,
+      "final_health": 97.85,
+      "final_severity": null
+    }
+  ],
+  "faults": [
+    {
+      "seed": 101,
+      "tag": "P-101",
+      "mode": "thermal_drift",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "multivariate_thermal_unexplained"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 25.93,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "P-101",
+      "mode": "vibration_spike",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s",
+        "rolling_variance_vibration"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 4.9,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "P-101",
+      "mode": "pressure_drop",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_pressure_bar"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 31.17,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "P-101",
+      "mode": "variance_increase",
+      "detected": true,
+      "family_minute": 190,
+      "any_inspect_minute": 186,
+      "delay_minutes": 10,
+      "matched_rules": [
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 70.01,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "P-101",
+      "mode": "bearing_wear",
+      "detected": true,
+      "family_minute": 182,
+      "any_inspect_minute": 182,
+      "delay_minutes": 2,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 6.13,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "P-101",
+      "mode": "stuck_sensor",
+      "detected": true,
+      "family_minute": 209,
+      "any_inspect_minute": 209,
+      "delay_minutes": 29,
+      "matched_rules": [
+        "stuck_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 81.73,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "P-101",
+      "mode": "overload",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_temperature_c",
+        "ewma_temperature_c"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 2.4,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "C-310",
+      "mode": "thermal_drift",
+      "detected": true,
+      "family_minute": 190,
+      "any_inspect_minute": 183,
+      "delay_minutes": 10,
+      "matched_rules": [
+        "ewma_temperature_c",
+        "multivariate_thermal_unexplained"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 38.95,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "C-310",
+      "mode": "vibration_spike",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s",
+        "rolling_variance_vibration"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 26.92,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "C-310",
+      "mode": "pressure_drop",
+      "detected": true,
+      "family_minute": 181,
+      "any_inspect_minute": 181,
+      "delay_minutes": 1,
+      "matched_rules": [
+        "robust_z_pressure_bar"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 44.47,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "C-310",
+      "mode": "variance_increase",
+      "detected": true,
+      "family_minute": 182,
+      "any_inspect_minute": 182,
+      "delay_minutes": 2,
+      "matched_rules": [
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 74.14,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "C-310",
+      "mode": "bearing_wear",
+      "detected": true,
+      "family_minute": 183,
+      "any_inspect_minute": 183,
+      "delay_minutes": 3,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 25.79,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "C-310",
+      "mode": "stuck_sensor",
+      "detected": true,
+      "family_minute": 209,
+      "any_inspect_minute": 209,
+      "delay_minutes": 29,
+      "matched_rules": [
+        "stuck_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 84.39,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "C-310",
+      "mode": "overload",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_temperature_c",
+        "ewma_temperature_c",
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 43.75,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "G-507",
+      "mode": "thermal_drift",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "multivariate_thermal_unexplained"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 29.94,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "G-507",
+      "mode": "vibration_spike",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s",
+        "rolling_variance_vibration"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 7.37,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "G-507",
+      "mode": "pressure_drop",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_pressure_bar"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 21.39,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "G-507",
+      "mode": "variance_increase",
+      "detected": true,
+      "family_minute": 199,
+      "any_inspect_minute": 189,
+      "delay_minutes": 19,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 82.94,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "G-507",
+      "mode": "bearing_wear",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "multivariate_bearing_wear"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 11.7,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "G-507",
+      "mode": "stuck_sensor",
+      "detected": true,
+      "family_minute": 208,
+      "any_inspect_minute": 208,
+      "delay_minutes": 28,
+      "matched_rules": [
+        "stuck_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 84.39,
+      "health_dropped": true
+    },
+    {
+      "seed": 101,
+      "tag": "G-507",
+      "mode": "overload",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_temperature_c",
+        "ewma_temperature_c"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 22.28,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "P-101",
+      "mode": "thermal_drift",
+      "detected": true,
+      "family_minute": 182,
+      "any_inspect_minute": 182,
+      "delay_minutes": 2,
+      "matched_rules": [
+        "robust_z_temperature_c",
+        "multivariate_thermal_unexplained"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 26.36,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "P-101",
+      "mode": "vibration_spike",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s",
+        "rolling_variance_vibration"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 4.02,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "P-101",
+      "mode": "pressure_drop",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_pressure_bar"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 35.27,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "P-101",
+      "mode": "variance_increase",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 76.39,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "P-101",
+      "mode": "bearing_wear",
+      "detected": true,
+      "family_minute": 181,
+      "any_inspect_minute": 181,
+      "delay_minutes": 1,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 7.21,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "P-101",
+      "mode": "stuck_sensor",
+      "detected": true,
+      "family_minute": 208,
+      "any_inspect_minute": 208,
+      "delay_minutes": 28,
+      "matched_rules": [
+        "stuck_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 84.39,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "P-101",
+      "mode": "overload",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_temperature_c",
+        "ewma_temperature_c",
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 3.95,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "C-310",
+      "mode": "thermal_drift",
+      "detected": true,
+      "family_minute": 188,
+      "any_inspect_minute": 188,
+      "delay_minutes": 8,
+      "matched_rules": [
+        "ewma_temperature_c"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 35.96,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "C-310",
+      "mode": "vibration_spike",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s",
+        "rolling_variance_vibration"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 27.34,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "C-310",
+      "mode": "pressure_drop",
+      "detected": true,
+      "family_minute": 181,
+      "any_inspect_minute": 181,
+      "delay_minutes": 1,
+      "matched_rules": [
+        "robust_z_pressure_bar",
+        "ewma_pressure_bar"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 47.64,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "C-310",
+      "mode": "variance_increase",
+      "detected": true,
+      "family_minute": 186,
+      "any_inspect_minute": 181,
+      "delay_minutes": 6,
+      "matched_rules": [
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 85.01,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "C-310",
+      "mode": "bearing_wear",
+      "detected": true,
+      "family_minute": 184,
+      "any_inspect_minute": 184,
+      "delay_minutes": 4,
+      "matched_rules": [
+        "ewma_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 24.11,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "C-310",
+      "mode": "stuck_sensor",
+      "detected": true,
+      "family_minute": 209,
+      "any_inspect_minute": 209,
+      "delay_minutes": 29,
+      "matched_rules": [
+        "stuck_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 81.73,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "C-310",
+      "mode": "overload",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_temperature_c",
+        "ewma_temperature_c",
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 21.81,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "G-507",
+      "mode": "thermal_drift",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "multivariate_thermal_unexplained"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 29.89,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "G-507",
+      "mode": "vibration_spike",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s",
+        "rolling_variance_vibration"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 17.92,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "G-507",
+      "mode": "pressure_drop",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_pressure_bar"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 22.85,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "G-507",
+      "mode": "variance_increase",
+      "detected": true,
+      "family_minute": 181,
+      "any_inspect_minute": 181,
+      "delay_minutes": 1,
+      "matched_rules": [
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 73.08,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "G-507",
+      "mode": "bearing_wear",
+      "detected": true,
+      "family_minute": 182,
+      "any_inspect_minute": 182,
+      "delay_minutes": 2,
+      "matched_rules": [
+        "ewma_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 18.97,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "G-507",
+      "mode": "stuck_sensor",
+      "detected": true,
+      "family_minute": 209,
+      "any_inspect_minute": 192,
+      "delay_minutes": 29,
+      "matched_rules": [
+        "stuck_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 84.39,
+      "health_dropped": true
+    },
+    {
+      "seed": 202,
+      "tag": "G-507",
+      "mode": "overload",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_temperature_c",
+        "ewma_temperature_c",
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 21.89,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "P-101",
+      "mode": "thermal_drift",
+      "detected": true,
+      "family_minute": 182,
+      "any_inspect_minute": 182,
+      "delay_minutes": 2,
+      "matched_rules": [
+        "multivariate_thermal_unexplained"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 53.32,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "P-101",
+      "mode": "vibration_spike",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s",
+        "rolling_variance_vibration"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 1.76,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "P-101",
+      "mode": "pressure_drop",
+      "detected": true,
+      "family_minute": 182,
+      "any_inspect_minute": 182,
+      "delay_minutes": 2,
+      "matched_rules": [
+        "robust_z_pressure_bar",
+        "ewma_pressure_bar"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 43.5,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "P-101",
+      "mode": "variance_increase",
+      "detected": true,
+      "family_minute": 191,
+      "any_inspect_minute": 180,
+      "delay_minutes": 11,
+      "matched_rules": [
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 73.81,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "P-101",
+      "mode": "bearing_wear",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 10.52,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "P-101",
+      "mode": "stuck_sensor",
+      "detected": true,
+      "family_minute": 208,
+      "any_inspect_minute": 208,
+      "delay_minutes": 28,
+      "matched_rules": [
+        "stuck_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 84.39,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "P-101",
+      "mode": "overload",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_temperature_c",
+        "ewma_temperature_c",
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 28.79,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "C-310",
+      "mode": "thermal_drift",
+      "detected": true,
+      "family_minute": 181,
+      "any_inspect_minute": 181,
+      "delay_minutes": 1,
+      "matched_rules": [
+        "multivariate_thermal_unexplained"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 56.28,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "C-310",
+      "mode": "vibration_spike",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s",
+        "rolling_variance_vibration"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 31.71,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "C-310",
+      "mode": "pressure_drop",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_pressure_bar"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 44.42,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "C-310",
+      "mode": "variance_increase",
+      "detected": true,
+      "family_minute": 190,
+      "any_inspect_minute": 190,
+      "delay_minutes": 10,
+      "matched_rules": [
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 76.39,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "C-310",
+      "mode": "bearing_wear",
+      "detected": true,
+      "family_minute": 185,
+      "any_inspect_minute": 185,
+      "delay_minutes": 5,
+      "matched_rules": [
+        "ewma_vibration_mm_s",
+        "multivariate_bearing_wear"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 25.05,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "C-310",
+      "mode": "stuck_sensor",
+      "detected": true,
+      "family_minute": 207,
+      "any_inspect_minute": 207,
+      "delay_minutes": 27,
+      "matched_rules": [
+        "stuck_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 81.73,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "C-310",
+      "mode": "overload",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_temperature_c",
+        "ewma_temperature_c"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 44.59,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "G-507",
+      "mode": "thermal_drift",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_temperature_c",
+        "multivariate_thermal_unexplained"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 23.15,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "G-507",
+      "mode": "vibration_spike",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_vibration_mm_s",
+        "ewma_vibration_mm_s",
+        "rolling_variance_vibration"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 18.03,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "G-507",
+      "mode": "pressure_drop",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_pressure_bar",
+        "ewma_pressure_bar"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 14.49,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "G-507",
+      "mode": "variance_increase",
+      "detected": true,
+      "family_minute": 188,
+      "any_inspect_minute": 184,
+      "delay_minutes": 8,
+      "matched_rules": [
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 53.75,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "G-507",
+      "mode": "bearing_wear",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "multivariate_bearing_wear"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 15.07,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "G-507",
+      "mode": "stuck_sensor",
+      "detected": true,
+      "family_minute": 208,
+      "any_inspect_minute": 208,
+      "delay_minutes": 28,
+      "matched_rules": [
+        "stuck_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 84.39,
+      "health_dropped": true
+    },
+    {
+      "seed": 303,
+      "tag": "G-507",
+      "mode": "overload",
+      "detected": true,
+      "family_minute": 180,
+      "any_inspect_minute": 180,
+      "delay_minutes": 0,
+      "matched_rules": [
+        "robust_z_temperature_c",
+        "ewma_temperature_c",
+        "robust_z_vibration_mm_s"
+      ],
+      "healthy_health": 98.4,
+      "fault_health": 15.21,
+      "health_dropped": true
+    }
+  ]
+}
