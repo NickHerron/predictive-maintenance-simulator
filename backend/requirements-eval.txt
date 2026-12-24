@@ -1,0 +1,3 @@
+# Optional. Needed only to reproduce the Isolation Forest comparison.
+# The running application does not import scikit-learn.
+scikit-learn==1.6.0
